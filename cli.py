@@ -1,4 +1,11 @@
-import requests
+try:
+    import requests
+except ImportError:
+    import subprocess
+    import sys
+    print("Missing dependency. Installing requests automatically...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "requests"])
+    import requests
 
 API_URL = "http://127.0.0.1:5000/product"
 
